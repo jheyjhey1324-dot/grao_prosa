@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="860" viewBox="0 0 1500 860" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a3e2b"/>
+    </marker>
+    <style>
+      .titulo { font-size: 30px; font-weight: 700; fill: #3b2618; }
+      .sub { font-size: 16px; fill: #6b5545; }
+      .col { font-size: 18px; font-weight: 700; fill: #ffffff; }
+      .colsub { font-family: Consolas, monospace; font-size: 15px; fill: #3b2618; font-weight: 700; }
+      .grupo { font-size: 15px; font-weight: 700; fill: #3b2618; }
+      .tag { font-size: 12px; fill: #9a3412; font-weight: 600; }
+      .rota { font-family: Consolas, monospace; font-size: 15px; fill: #1f2937; }
+      .desc { font-size: 13px; fill: #4b5563; }
+      .metodo { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .item { font-family: Consolas, monospace; font-size: 14px; fill: #1f2937; font-weight: 700; }
+      .itemdesc { font-size: 12.5px; fill: #4b5563; }
+      .tab { font-family: Consolas, monospace; font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .campo { font-family: Consolas, monospace; font-size: 13px; fill: #1f2937; }
+      .chave { font-family: Consolas, monospace; font-size: 11px; font-weight: 700; }
+      .seta { font-size: 13px; fill: #5a3e2b; font-weight: 600; }
+      .legenda { font-size: 14px; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="860" fill="#fbf7f2"/>
+
+  <text x="40" y="52" class="titulo">Grão &amp; Prosa — Arquitetura e API</text>
+  <text x="40" y="78" class="sub">Cliente-servidor: front-end em HTML/CSS/JS consome uma API REST em PHP, que acessa o MySQL</text>
+
+  <!-- ================= COLUNA 1: CLIENTE ================= -->
+  <rect x="40" y="100" width="340" height="670" rx="14" fill="#ffffff" stroke="#c9b8a6" stroke-width="2"/>
+  <rect x="40" y="100" width="340" height="44" rx="14" fill="#6b4226"/>
+  <rect x="40" y="130" width="340" height="14" fill="#6b4226"/>
+  <text x="60" y="129" class="col">NAVEGADOR (cliente)</text>
+  <text x="60" y="172" class="colsub">frontend/</text>
+
+  <g>
+    <rect x="60" y="190" width="300" height="62" rx="8" fill="#f6efe7" stroke="#d8c7b5"/>
+    <text x="75" y="215" class="item">index.html</text>
+    <text x="75" y="237" class="itemdesc">página inicial (entrada do site)</text>
+
+    <rect x="60" y="266" width="300" height="104" rx="8" fill="#f6efe7" stroke="#d8c7b5"/>
+    <text x="75" y="291" class="item">pages/</text>
+    <text x="75" y="313" class="itemdesc">entrar · produtos · cardapio · carrinho</text>
+    <text x="75" y="333" class="itemdesc">equipe · form · formAction · about</text>
+    <text x="75" y="355" class="itemdesc">(protegidas viram .php + config/sessao.php)</text>
+
+    <rect x="60" y="384" width="300" height="62" rx="8" fill="#f6efe7" stroke="#d8c7b5"/>
+    <text x="75" y="409" class="item">assets/js/</text>
+    <text x="75" y="431" class="itemdesc">fetch() + FormData → chama a API</text>
+
+    <rect x="60" y="460" width="300" height="62" rx="8" fill="#f6efe7" stroke="#d8c7b5"/>
+    <text x="75" y="485" class="item">assets/css/</text>
+    <text x="75" y="507" class="itemdesc">estilo global + um CSS por página</text>
+
+    <rect x="60" y="536" width="300" height="62" rx="8" fill="#f6efe7" stroke="#d8c7b5"/>
+    <text x="75" y="561" class="item">assets/img/ · assets/fonts/</text>
+    <text x="75" y="583" class="itemdesc">imagens pixel art e fontes</text>
+
+    <text x="210" y="660" class="sub" text-anchor="middle">HTML5 · CSS3 · JavaScript</text>
+    <text x="210" y="690" class="legenda" text-anchor="middle">validação: required, type,</text>
+    <text x="210" y="710" class="legenda" text-anchor="middle">regex e JS nos formulários</text>
+  </g>
+
+  <!-- setas cliente <-> servidor -->
+  <line x1="384" y1="300" x2="466" y2="300" stroke="#5a3e2b" stroke-width="2.5" marker-end="url(#seta)"/>
+  <line x1="466" y1="340" x2="384" y2="340" stroke="#5a3e2b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+  <text x="425" y="285" class="seta" text-anchor="middle">HTTP</text>
+  <text x="425" y="325" class="seta" text-anchor="middle">JSON</text>
+  <text x="425" y="362" class="desc" text-anchor="middle" font-size="11.5">{ok,</text>
+  <text x="425" y="377" class="desc" text-anchor="middle" font-size="11.5">mensagem}</text>
+
+  <!-- ================= COLUNA 2: SERVIDOR ================= -->
+  <rect x="470" y="100" width="580" height="670" rx="14" fill="#ffffff" stroke="#c9b8a6" stroke-width="2"/>
+  <rect x="470" y="100" width="580" height="44" rx="14" fill="#7c2d12"/>
+  <rect x="470" y="130" width="580" height="14" fill="#7c2d12"/>
+  <text x="490" y="129" class="col">SERVIDOR — Apache + PHP 8.2 (XAMPP)</text>
+  <text x="490" y="172" class="colsub">backend/api/</text>
+  <text x="1030" y="172" class="desc" text-anchor="end">http://localhost/grao_prosa/backend/api/</text>
+
+  <!-- Autenticação -->
+  <text x="490" y="202" class="grupo">Autenticação</text>
+  <text x="600" y="202" class="tag">pública</text>
+
+  <rect x="490" y="212" width="56" height="22" rx="4" fill="#15803d"/><text x="518" y="228" class="metodo" text-anchor="middle">POST</text>
+  <text x="556" y="228" class="rota">/cadastro.php</text><text x="740" y="228" class="desc">nome, email, senha → password_hash</text>
+
+  <rect x="490" y="240" width="56" height="22" rx="4" fill="#15803d"/><text x="518" y="256" class="metodo" text-anchor="middle">POST</text>
+  <text x="556" y="256" class="rota">/login.php</text><text x="740" y="256" class="desc">usuario, senha → password_verify + sessão</text>
+
+  <rect x="490" y="268" width="56" height="22" rx="4" fill="#15803d"/><text x="518" y="284" class="metodo" text-anchor="middle">POST</text>
+  <text x="556" y="284" class="rota">/logout.php</text><text x="740" y="284" class="desc">encerra a sessão</text>
+
+  <rect x="490" y="296" width="56" height="22" rx="4" fill="#1d4ed8"/><text x="518" y="312" class="metodo" text-anchor="middle">GET</text>
+  <text x="556" y="312" class="rota">/sessao.php</text><text x="740" y="312" class="desc">{logado, nome}</text>
+
+  <!-- Produtos -->
+  <text x="490" y="352" class="grupo">Produtos</text>
+  <text x="566" y="352" class="tag">exige login (senão 401)</text>
+
+  <rect x="490" y="362" width="56" height="22" rx="4" fill="#1d4ed8"/><text x="518" y="378" class="metodo" text-anchor="middle">GET</text>
+  <text x="556" y="378" class="rota">/produtos.php</text><text x="740" y="378" class="desc">SELECT: lista com categoria · ?id=N um só</text>
+
+  <rect x="490" y="390" width="56" height="22" rx="4" fill="#15803d"/><text x="518" y="406" class="metodo" text-anchor="middle">POST</text>
+  <text x="556" y="406" class="rota">/produtos.php</text><text x="740" y="406" class="desc">acao = inserir | editar | excluir</text>
+
+  <!-- Categorias -->
+  <text x="490" y="446" class="grupo">Categorias</text>
+  <text x="580" y="446" class="tag">exige login (senão 401)</text>
+
+  <rect x="490" y="456" width="56" height="22" rx="4" fill="#1d4ed8"/><text x="518" y="472" class="metodo" text-anchor="middle">GET</text>
+  <text x="556" y="472" class="rota">/categorias.php</text><text x="740" y="472" class="desc">SELECT: lista + total_produtos · ?id=N</text>
+
+  <rect x="490" y="484" width="56" height="22" rx="4" fill="#15803d"/><text x="518" y="500" class="metodo" text-anchor="middle">POST</text>
+  <text x="556" y="500" class="rota">/categorias.php</text><text x="740" y="500" class="desc">acao = inserir | editar | excluir</text>
+
+  <!-- arquivos de apoio -->
+  <line x1="490" y1="530" x2="1030" y2="530" stroke="#e5d9cc"/>
+
+  <rect x="490" y="548" width="262" height="66" rx="8" fill="#fdf1e7" stroke="#e8c9ad"/>
+  <text x="505" y="572" class="item">api/funcoes.php</text>
+  <text x="505" y="594" class="itemdesc">session_start · responder() · exigir_login()</text>
+
+  <rect x="768" y="548" width="262" height="66" rx="8" fill="#fdf1e7" stroke="#e8c9ad"/>
+  <text x="783" y="572" class="item">config/conexao.php</text>
+  <text x="783" y="594" class="itemdesc">conexão PDO com o MySQL (utf8mb4)</text>
+
+  <rect x="490" y="628" width="262" height="66" rx="8" fill="#fdf1e7" stroke="#e8c9ad"/>
+  <text x="505" y="652" class="item">config/sessao.php</text>
+  <text x="505" y="674" class="itemdesc">guarda das páginas .php → entrar.html</text>
+
+  <rect x="768" y="628" width="262" height="66" rx="8" fill="#fdf1e7" stroke="#e8c9ad"/>
+  <text x="783" y="652" class="item">docs/</text>
+  <text x="783" y="674" class="itemdesc">Swagger UI + openapi.yaml</text>
+
+  <text x="760" y="735" class="legenda" text-anchor="middle">sessão PHP (cookie PHPSESSID) mantém o usuário logado entre as chamadas</text>
+
+  <!-- setas servidor <-> banco -->
+  <line x1="1054" y1="300" x2="1136" y2="300" stroke="#5a3e2b" stroke-width="2.5" marker-end="url(#seta)"/>
+  <line x1="1136" y1="340" x2="1054" y2="340" stroke="#5a3e2b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+  <text x="1095" y="285" class="seta" text-anchor="middle">PDO</text>
+  <text x="1095" y="325" class="seta" text-anchor="middle">linhas</text>
+  <text x="1095" y="380" class="desc" text-anchor="middle">SELECT</text>
+  <text x="1095" y="397" class="desc" text-anchor="middle">INSERT</text>
+  <text x="1095" y="414" class="desc" text-anchor="middle">UPDATE</text>
+  <text x="1095" y="431" class="desc" text-anchor="middle">DELETE</text>
+
+  <!-- ================= COLUNA 3: BANCO ================= -->
+  <rect x="1140" y="100" width="320" height="670" rx="14" fill="#ffffff" stroke="#c9b8a6" stroke-width="2"/>
+  <rect x="1140" y="100" width="320" height="44" rx="14" fill="#1e3a5f"/>
+  <rect x="1140" y="130" width="320" height="14" fill="#1e3a5f"/>
+  <text x="1160" y="129" class="col">MySQL / MariaDB</text>
+  <text x="1160" y="172" class="colsub">banco grao_prosa</text>
+
+  <!-- usuarios -->
+  <rect x="1160" y="188" width="280" height="148" rx="8" fill="#f4f7fb" stroke="#b9c7d9"/>
+  <rect x="1160" y="188" width="280" height="30" rx="8" fill="#2f5d8a"/><rect x="1160" y="208" width="280" height="10" fill="#2f5d8a"/>
+  <text x="1175" y="209" class="tab">usuarios</text>
+  <text x="1175" y="240" class="chave" fill="#b45309">PK</text><text x="1200" y="240" class="campo">id</text>
+  <text x="1200" y="262" class="campo">nome</text>
+  <text x="1200" y="284" class="campo">email</text><text x="1425" y="284" class="chave" fill="#6b7280" text-anchor="end">UNIQUE</text>
+  <text x="1200" y="306" class="campo">senha_hash</text><text x="1425" y="306" class="chave" fill="#15803d" text-anchor="end">bcrypt</text>
+  <text x="1200" y="328" class="campo">criado_em</text>
+
+  <!-- categorias -->
+  <rect x="1160" y="362" width="280" height="104" rx="8" fill="#f4f7fb" stroke="#b9c7d9"/>
+  <rect x="1160" y="362" width="280" height="30" rx="8" fill="#2f5d8a"/><rect x="1160" y="382" width="280" height="10" fill="#2f5d8a"/>
+  <text x="1175" y="383" class="tab">categorias</text>
+  <text x="1175" y="414" class="chave" fill="#b45309">PK</text><text x="1200" y="414" class="campo">id</text>
+  <text x="1200" y="436" class="campo">nome</text><text x="1425" y="436" class="chave" fill="#6b7280" text-anchor="end">UNIQUE</text>
+  <text x="1200" y="458" class="campo">descricao</text>
+
+  <!-- relacionamento 1:N -->
+  <line x1="1300" y1="466" x2="1300" y2="514" stroke="#2f5d8a" stroke-width="2.5"/>
+  <text x="1312" y="484" class="grupo" fill="#2f5d8a">1</text>
+  <text x="1312" y="510" class="grupo" fill="#2f5d8a">N</text>
+  <text x="1330" y="497" class="desc" font-size="12">ON DELETE RESTRICT</text>
+
+  <!-- produtos -->
+  <rect x="1160" y="514" width="280" height="214" rx="8" fill="#f4f7fb" stroke="#b9c7d9"/>
+  <rect x="1160" y="514" width="280" height="30" rx="8" fill="#2f5d8a"/><rect x="1160" y="534" width="280" height="10" fill="#2f5d8a"/>
+  <text x="1175" y="535" class="tab">produtos</text>
+  <text x="1175" y="566" class="chave" fill="#b45309">PK</text><text x="1200" y="566" class="campo">id</text>
+  <text x="1175" y="588" class="chave" fill="#7c3aed">FK</text><text x="1200" y="588" class="campo">categoria_id</text><text x="1425" y="588" class="chave" fill="#7c3aed" text-anchor="end">→ categorias</text>
+  <text x="1200" y="610" class="campo">nome</text>
+  <text x="1200" y="632" class="campo">descricao</text>
+  <text x="1200" y="654" class="campo">preco</text><text x="1425" y="654" class="chave" fill="#6b7280" text-anchor="end">DECIMAL &gt; 0</text>
+  <text x="1200" y="676" class="campo">imagem</text>
+  <text x="1200" y="698" class="campo">criado_em</text>
+  <text x="1200" y="720" class="campo">atualizado_em</text>
+
+  <text x="1300" y="755" class="legenda" text-anchor="middle">1 categoria → N produtos</text>
+
+  <!-- legenda -->
+  <rect x="40" y="800" width="56" height="22" rx="4" fill="#1d4ed8"/><text x="68" y="816" class="metodo" text-anchor="middle">GET</text>
+  <text x="106" y="816" class="legenda">consulta (SELECT)</text>
+  <rect x="250" y="800" width="56" height="22" rx="4" fill="#15803d"/><text x="278" y="816" class="metodo" text-anchor="middle">POST</text>
+  <text x="316" y="816" class="legenda">envia FormData (INSERT · UPDATE · DELETE · login)</text>
+  <line x1="680" y1="811" x2="730" y2="811" stroke="#5a3e2b" stroke-width="2.5" marker-end="url(#seta)"/>
+  <text x="740" y="816" class="legenda">requisição</text>
+  <line x1="840" y1="811" x2="890" y2="811" stroke="#5a3e2b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+  <text x="900" y="816" class="legenda">resposta</text>
+  <text x="1460" y="816" class="legenda" text-anchor="end">Documentação interativa: /backend/docs/</text>
+</svg>
