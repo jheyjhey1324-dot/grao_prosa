@@ -1,0 +1,223 @@
+openapi: 3.0.3
+info:
+  title: API Grão & Prosa
+  version: "1.0"
+  description: |
+    Backend em PHP + MySQL da cafeteria Grão & Prosa.
+
+    **Como testar aqui:** faça primeiro o `POST /cadastro.php`, depois o `POST /login.php`.
+    A sessão fica guardada no navegador, então os endpoints de produtos e categorias passam a funcionar.
+    Sem login eles respondem **401**.
+
+    Todos os envios usam formulário (`FormData` no JavaScript).
+servers:
+  - url: ../api
+    description: Backend local (XAMPP)
+
+tags:
+  - name: Autenticação
+  - name: Produtos
+    description: CRUD de produtos (lado N do relacionamento)
+  - name: Categorias
+    description: CRUD de categorias (lado 1 do relacionamento)
+
+paths:
+  /cadastro.php:
+    post:
+      tags: [Autenticação]
+      summary: Cadastra um novo usuário (senha gravada com hash bcrypt)
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [nome, email, senha]
+              properties:
+                nome: { type: string, example: Maria }
+                email: { type: string, format: email, example: maria@email.com }
+                senha: { type: string, format: password, minLength: 6, example: "123456" }
+      responses:
+        "200": { $ref: "#/components/responses/Ok" }
+        "400": { $ref: "#/components/responses/Erro" }
+        "409": { description: E-mail já cadastrado, content: { application/json: { schema: { $ref: "#/components/schemas/Mensagem" } } } }
+
+  /login.php:
+    post:
+      tags: [Autenticação]
+      summary: Faz login (aceita e-mail ou nome)
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [usuario, senha]
+              properties:
+                usuario: { type: string, example: maria@email.com }
+                senha: { type: string, format: password, example: "123456" }
+      responses:
+        "200":
+          description: Login realizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, example: true }
+                  mensagem: { type: string, example: "Bem-vindo(a), Maria!" }
+                  nome: { type: string, example: Maria }
+        "401": { description: Usuário ou senha inválidos, content: { application/json: { schema: { $ref: "#/components/schemas/Mensagem" } } } }
+
+  /logout.php:
+    post:
+      tags: [Autenticação]
+      summary: Encerra a sessão
+      responses:
+        "200": { $ref: "#/components/responses/Ok" }
+
+  /sessao.php:
+    get:
+      tags: [Autenticação]
+      summary: Informa se há usuário logado
+      responses:
+        "200":
+          description: Situação da sessão
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  logado: { type: boolean, example: true }
+                  nome: { type: string, example: Maria }
+
+  /produtos.php:
+    get:
+      tags: [Produtos]
+      summary: "SELECT: lista todos os produtos, ou um só se passar o id"
+      parameters:
+        - name: id
+          in: query
+          required: false
+          description: Se informado, devolve só esse produto (para preencher o formulário de edição)
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Lista de produtos (ou um produto)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Produto" }
+        "401": { $ref: "#/components/responses/SemLogin" }
+        "404": { $ref: "#/components/responses/Erro" }
+    post:
+      tags: [Produtos]
+      summary: "INSERT, UPDATE ou DELETE conforme o campo acao"
+      description: |
+        - `acao=inserir`: nome, preco e categoria_id são obrigatórios
+        - `acao=editar`: igual ao inserir, mais o `id`
+        - `acao=excluir`: só o `id`
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [acao]
+              properties:
+                acao: { type: string, enum: [inserir, editar, excluir] }
+                id: { type: integer, description: "Obrigatório para editar e excluir" }
+                nome: { type: string, example: Pão de Mel }
+                descricao: { type: string, example: Recheado com doce de leite }
+                preco: { type: string, example: "8,50" }
+                categoria_id: { type: integer, example: 2 }
+                imagem: { type: string, example: img/paodemel.png }
+      responses:
+        "200": { $ref: "#/components/responses/Ok" }
+        "400": { $ref: "#/components/responses/Erro" }
+        "401": { $ref: "#/components/responses/SemLogin" }
+        "404": { $ref: "#/components/responses/Erro" }
+
+  /categorias.php:
+    get:
+      tags: [Categorias]
+      summary: "SELECT: lista as categorias com o total de produtos, ou uma só se passar o id"
+      parameters:
+        - name: id
+          in: query
+          required: false
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Lista de categorias
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Categoria" }
+        "401": { $ref: "#/components/responses/SemLogin" }
+    post:
+      tags: [Categorias]
+      summary: "INSERT, UPDATE ou DELETE conforme o campo acao"
+      description: Categoria que ainda tem produtos não pode ser excluída (responde 409).
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [acao]
+              properties:
+                acao: { type: string, enum: [inserir, editar, excluir] }
+                id: { type: integer, description: "Obrigatório para editar e excluir" }
+                nome: { type: string, example: Chás }
+                descricao: { type: string, example: Chás e infusões da casa }
+      responses:
+        "200": { $ref: "#/components/responses/Ok" }
+        "400": { $ref: "#/components/responses/Erro" }
+        "401": { $ref: "#/components/responses/SemLogin" }
+        "409": { description: Nome repetido ou categoria com produtos, content: { application/json: { schema: { $ref: "#/components/schemas/Mensagem" } } } }
+
+components:
+  schemas:
+    Mensagem:
+      type: object
+      properties:
+        ok: { type: boolean }
+        mensagem: { type: string }
+    Produto:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        nome: { type: string, example: Cheesecake de Frutas Vermelhas }
+        descricao: { type: string }
+        preco: { type: string, example: "12.90" }
+        imagem: { type: string, nullable: true }
+        categoria_id: { type: integer, example: 1 }
+        categoria: { type: string, example: Carros-chefes da Casa }
+    Categoria:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        nome: { type: string, example: Doces }
+        descricao: { type: string }
+        total_produtos: { type: integer, example: 3 }
+  responses:
+    Ok:
+      description: Operação realizada
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Mensagem" }
+          example: { ok: true, mensagem: Operação realizada com sucesso! }
+    Erro:
+      description: Dados inválidos ou registro não encontrado
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Mensagem" }
+    SemLogin:
+      description: Usuário não está logado
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Mensagem" }
+          example: { ok: false, mensagem: Faça login para continuar. }

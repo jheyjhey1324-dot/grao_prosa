@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grão &amp; Prosa | Carrinho</title>
+    <link rel="stylesheet" href="../assets/css/estilo.css">
+    <link rel="stylesheet" href="../assets/css/produtos.css">
+    <link rel="stylesheet" href="../assets/css/carrinho.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="../assets/js/menu.js" defer></script>
+    <script src="../assets/js/produtos.js" defer></script>
+</head>
+<body>
+    <div class="top-bar"></div>
+    <header class="topo">
+        <a class="logo" href="../index.html">
+            <img src="../assets/img/logo.png" alt="" width="53" height="56">
+            <span>Grão &amp; Prosa</span>
+        </a>
+
+        <button id="btn-menu" class="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+        <nav id="menu" class="menu" aria-label="Menu principal">
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="produtos.html" aria-current="page">Produtos</a></li>
+                <li><a href="cardapio.html">Cardápio</a></li>
+                <li><a href="equipe.html">Equipe</a></li>
+                <li><a href="form.html">Reservas</a></li>
+                <li><a href="about.html">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <div class="acoes">
+            <a href="entrar.html" aria-label="Minha conta">
+                <i class="bi bi-person"></i>
+            </a>
+            <a href="carrinho.html" id="btn-abrir-carrinho" aria-label="Abrir prévia do carrinho" role="button">
+                <i class="bi bi-cart3"></i>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="pagina-carrinho">
+            <div class="cabecalho-carrinho">
+                <h1>Meu carrinho</h1>
+                <a href="produtos.html" class="voltar-produtos">
+                    Continuar comprando
+                </a>
+            </div>
+
+            <!-- PRODUTOS ADICIONADOS -->
+
+            <div id="lista-carrinho" class="lista-carrinho"></div>
+
+
+            <!-- RESUMO DA COMPRA -->
+
+            <div class="resumo-compra">
+                <h2>Resumo da compra</h2>
+
+                <div class="linha-resumo">
+                    <span>Subtotal</span>
+                    <strong id="subtotal-carrinho">R$ 0,00</strong>
+                </div>
+
+
+                <!-- CUPOM -->
+
+                <form id="form-cupom" class="form-cupom">
+                    <label for="campo-cupom">
+                        Cupom de desconto
+                    </label>
+
+                    <div class="campo-cupom">
+
+                        <input type="text" id="campo-cupom" placeholder="Digite seu cupom">
+
+                        <button type="submit" class="botao">
+                            Aplicar
+                        </button>
+
+                    </div>
+
+                    <p id="mensagem-cupom" aria-live="polite"></p>
+
+                </form>
+
+
+                <div class="linha-resumo desconto">
+                    <span>Desconto</span>
+                    <strong id="desconto-carrinho">R$ 0,00</strong>
+                </div>
+
+
+                <div class="linha-resumo total-compra">
+                    <span>Total</span>
+                    <strong id="total-carrinho">R$ 0,00</strong>
+                </div>
+
+
+                <button type="button" class="botao btn-finalizar">Finalizar compra</button>
+
+                <p class="aviso-demonstracao">Demonstração de interface: a finalização não processa pagamentos.</p>
+            </div>    
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-grade">
+            <div class="rodape-links">
+                <a href="#instagram" aria-label="Instagram">Instagram</a>
+                <a href="#facebook" aria-label="Facebook">Facebook</a>
+                <a href="#localizacao" aria-label="Localização">Localização</a>
+                <a href="#contato" aria-label="Fale Conosco">Fale Conosco</a>
+            </div>
+            <div class="rodape-centro-vazio"></div>
+            <div class="rodape-direita">
+                <a href="../index.html" class="logo">
+                    <img src="../assets/img/logo.png" alt="Ícone Grão & Prosa" width="32" height="32">
+                    <span>Grão &amp; Prosa</span>
+                </a>
+                <p>Um refúgio para boas conversas, livros e cafés passados na hora.</p>
+            </div>
+        </div>
+        <div class="rodape-copyright">
+            <p>© 2026 Grão &amp; Prosa. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
