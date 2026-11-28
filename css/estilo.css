@@ -65,7 +65,8 @@ h2 {
     align-items: center;
     gap: 1rem;
    /* margin-left: 1rem; */
-    transform: translateX(395px);
+    transform: translateX(270px);
+    margin-top: -1rem !important;
 
 }
 
