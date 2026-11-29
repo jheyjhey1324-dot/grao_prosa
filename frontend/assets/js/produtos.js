@@ -495,6 +495,91 @@ function atualizarTotais() {
 
 
 // =========================================
+// PRODUTOS VINDOS DO BANCO (API)
+// =========================================
+
+const URL_API_PRODUTOS = "../../backend/api/produtos.php";
+const IMAGEM_PADRAO = "assets/img/graocafe.png";
+
+// Liga os botões de um card ao carrinho
+function ligarCard(card) {
+
+    card.querySelector(".btn-adicionar-carrinho")
+        ?.addEventListener("click", () => adicionarProduto(card));
+
+    card.querySelector(".link-ver-carrinho")
+        ?.addEventListener("click", abrirPrevia);
+
+}
+
+// Monta um card no mesmo modelo para todos os produtos
+function criarCard(produto) {
+
+    const card = document.createElement("article");
+    card.className = "caixa card-produto";
+
+    const imagem = "../" + (produto.imagem || IMAGEM_PADRAO);
+
+    card.innerHTML = `
+        <div class="produto-imagem">
+            <img src="${escaparHTML(imagem)}" alt="${escaparHTML(produto.nome)}">
+        </div>
+        <h2 class="produto-titulo">${escaparHTML(produto.nome)}</h2>
+        <p class="produto-descricao">${escaparHTML(produto.descricao || "")}</p>
+        <p class="produto-preco">${formatarPreco(Number(produto.preco))}</p>
+        <button type="button" class="botao btn-adicionar-carrinho">Adicionar ao carrinho</button>
+        <button type="button" class="link-ver-carrinho">Ver resumo do carrinho</button>
+    `;
+
+    ligarCard(card);
+
+    return card;
+
+}
+
+// Busca os produtos no banco e preenche a grade
+async function carregarProdutos() {
+
+    const grade = document.getElementById("grade-produtos");
+
+    // A página de carrinho também usa este arquivo, mas não tem a grade
+    if (!grade) {
+        return;
+    }
+
+    try {
+
+        const resposta = await fetch(URL_API_PRODUTOS);
+
+        // Sem login, a API responde 401
+        if (resposta.status === 401) {
+            window.location.href = "entrar.html";
+            return;
+        }
+
+        const produtos = await resposta.json();
+
+        grade.innerHTML = "";
+
+        if (!Array.isArray(produtos) || produtos.length === 0) {
+            grade.innerHTML = "<p>Nenhum produto cadastrado.</p>";
+            return;
+        }
+
+        produtos.forEach(produto => {
+            grade.appendChild(criarCard(produto));
+        });
+
+    } catch (erro) {
+
+        grade.innerHTML = "<p>Não foi possível carregar os produtos.</p>";
+
+    }
+
+}
+
+
+// =========================================
 // EVENTOS DA PÁGINA
 // =========================================
 
@@ -505,26 +590,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // BOTÕES ADICIONAR AO CARRINHO
     // -------------------------------------
 
-    document.querySelectorAll(".card-produto").forEach(card => {
-
-        card.querySelector(
-            ".btn-adicionar-carrinho"
-        )?.addEventListener("click", () => {
-
-            adicionarProduto(card);
-
-        });
-
-
-        // ---------------------------------
-        // BOTÃO VER RESUMO DO CARRINHO
-        // ---------------------------------
-
-        card.querySelector(
-            ".link-ver-carrinho"
-        )?.addEventListener("click", abrirPrevia);
-
-    });
+    carregarProdutos();
 
 
     // -------------------------------------

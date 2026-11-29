@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         'SELECT p.id, p.nome, p.descricao, p.preco, p.imagem, p.categoria_id, c.nome AS categoria
            FROM produtos p
            JOIN categorias c ON c.id = p.categoria_id
-          ORDER BY c.nome, p.nome'
+          ORDER BY c.nome, p.preco, p.nome'
     );
     responder($sql->fetchAll());
 }

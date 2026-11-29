@@ -55,4 +55,8 @@ INSERT INTO produtos (categoria_id, nome, descricao, preco, imagem) VALUES
 (4, 'Cappuccino Cremoso', 'Café espresso, leite vaporizado, cacau em pó e um toque de canela.', 11.50, NULL),
 (4, 'Coffee Tonic', 'Espresso duplo extraído sobre água tônica gelada e fatia de limão siciliano.', 14.00, NULL),
 (5, 'Café Especial Torrado em Grãos (250g)', 'Grãos de arábica em torra média, sabor clássico, equilibrado e encorpado.', 24.50, 'assets/img/graocafe.png'),
-(5, 'Café Especial Torrado e Moído (250g)', 'Grãos com aroma de chocolate ao leite e cacau, torra média.', 36.90, 'assets/img/graocafe.png');
+(5, 'Café Especial Torrado e Moído (250g)', 'Grãos com aroma de chocolate ao leite e cacau, torra média.', 36.90, 'assets/img/graocafe.png'),
+(5, 'Café Especial Torrado e Moído (250g)', 'Torra média com gengibre e cravo, picância equilibrada e final longo, doce e bem marcante.', 45.99, 'assets/img/graocafe.png'),
+(5, 'Café Especial Torrado e Moído (250g)', 'Blend com canela, cardamomo, cravo e gengibre: um chai encorpado e reconfortante em grãos.', 54.70, 'assets/img/graocafe.png'),
+(5, 'Café Especial Torrado e Moído (250g)', 'Baunilha, noz-moscada e anis-estrelado nos grãos aveludados, com toque doce e sofisticado.', 61.00, 'assets/img/graocafe.png'),
+(5, 'Café Especial Torrado e Moído (250g)', 'Edição única com açafrão, pimenta-rosa, cardamomo e canela: exótico, denso e inesquecível.', 69.98, 'assets/img/graocafe.png');
