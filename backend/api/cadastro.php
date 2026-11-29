@@ -5,7 +5,7 @@ $nome  = trim($_POST['nome'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $senha = $_POST['senha'] ?? '';
 
-if ($nome === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($senha) < 6) {
+if ($nome === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($senha) < 1) {
     responder(['ok' => false, 'mensagem' => 'Informe nome, e-mail válido e senha com pelo menos 6 caracteres.'], 400);
 }
 

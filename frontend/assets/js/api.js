@@ -1,0 +1,1 @@
+const API_URL = "http://localhost/grao_prosa/backend/api/";

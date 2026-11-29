@@ -81,26 +81,35 @@
                         </div>
 
                         <a href="#recuperar-senha" class="link-recuperar-senha">Perdeu sua senha?</a>
+                        <p id="mensagem-login"></p>
                     </form>
                 </div>
 
                 <!-- Coluna 2: CADASTRE-SE (livre, sem caixa) -->
                 <div class="coluna-conta">
                     <h2>CADASTRE-SE</h2>
-
                     <form id="form-cadastro" class="form-conta" action="#" method="post">
+                        <div class="campo">
+                            <label for="cadastro-nome">Nome <span class="obrigatorio">*</span></label>
+                            <input type="text" id="cadastro-nome" name="nome" required>
+                        </div>
+
                         <div class="campo">
                             <label for="cadastro-email">Endereço de e-mail <span class="obrigatorio">*</span></label>
                             <input type="email" id="cadastro-email" name="email" required>
                         </div>
 
-                        <p class="aviso-cadastro">
-                            Um link para definir uma nova senha será enviado para seu endereço de e-mail.
-                        </p>
-
-                        <div class="acoes-cadastro">
-                            <button type="submit" class="botao">Cadastre-se</button>
+                        <div class="campo">
+                            <label for="cadastro-senha">Senha <span class="obrigatorio">*</span></label>
+                            <div class="campo-senha">
+                                <input type="password" id="cadastro-senha" name="senha" minlength="6" required>
+                            </div>
                         </div>
+
+                        <div class="linha-opcoes-login">
+                            <button type="submit" class="botao">Cadastrar</button>
+                        </div>
+                        <p id="mensagem-cadastro"></p>
                     </form>
                 </div>
             </div>
@@ -128,5 +137,9 @@
             <p>© 2026 Grão & Prosa. Todos os direitos reservados.</p>
         </div>
     </footer>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cadastro.js"></script>
+<script src="../assets/js/login.js"></script>
 </body>
 </html>
