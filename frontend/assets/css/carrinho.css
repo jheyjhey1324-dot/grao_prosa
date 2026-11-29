@@ -1,10 +1,19 @@
 /* =========================================
    PÁGINA COMPLETA DO CARRINHO
+   Desktop: lista à esquerda + resumo fixo à direita.
+   Telas menores: resumo desce para baixo da lista.
 ========================================= */
 
 .pagina-carrinho {
-    max-width: 1050px;
-    margin: 3rem auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-areas:
+        "cabecalho cabecalho"
+        "lista     resumo";
+    align-items: start;
+    gap: 1.2rem 2rem;
+    max-width: 1100px;
+    margin: 2rem auto;
     padding: 0 1.2rem;
     color: var(--marrom-escuro);
 }
@@ -13,252 +22,263 @@
 /* CABEÇALHO */
 
 .cabecalho-carrinho {
+    grid-area: cabecalho;
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 2rem;
 }
 
 .cabecalho-carrinho h1 {
     margin: 0;
     font-family: var(--fonte-titulo);
+    font-size: 1.2rem;
 }
-
-
-/* LINK CONTINUAR COMPRANDO */
 
 .voltar-produtos {
     color: var(--marrom-escuro);
     font-family: var(--fonte-texto);
+    font-size: 1.25rem;
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
-
-/* LISTA DE PRODUTOS */
-
-.lista-carrinho {
-    display: grid;
-    gap: 1rem;
+.voltar-produtos:hover,
+.voltar-produtos:focus-visible {
+    color: var(--vinho);
 }
 
 
-/* CARD DO PRODUTO */
+/* =========================================
+   LISTA DE PRODUTOS
+========================================= */
+
+.lista-carrinho {
+    grid-area: lista;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+/* carrinho vazio */
+.lista-carrinho > p {
+    margin: 0;
+    padding: 1.2rem;
+    background: var(--campo);
+    border: 4px solid var(--preto);
+}
+
+
+/* CARD DO PRODUTO: tudo numa linha só */
 
 .item-carrinho {
     display: grid;
-    grid-template-columns: 120px minmax(0, 1fr) auto;
+    grid-template-columns: 64px minmax(0, 1fr) auto auto;
+    grid-template-areas: "imagem detalhes preco remover";
     align-items: center;
-    gap: 1.2rem;
-
-    padding: 1rem;
-
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
     background: var(--campo);
-
     border: 4px solid var(--preto);
-
-    box-shadow: 5px 5px 0 var(--marrom-escuro);
+    box-shadow: 4px 4px 0 var(--marrom-escuro);
 }
 
-
-/* IMAGEM */
-
 .item-carrinho img {
-    width: 110px;
-    height: 110px;
-
+    grid-area: imagem;
+    width: 64px;
+    height: 64px;
     object-fit: contain;
-
     image-rendering: pixelated;
 }
 
 
 /* INFORMAÇÕES DO PRODUTO */
 
-.detalhes-item h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.1rem;
+.detalhes-item {
+    grid-area: detalhes;
+    min-width: 0;
 }
 
-.detalhes-item p {
+.detalhes-item h2 {
     margin: 0;
-    color: var(--vinho);
-    font-family: var(--fonte-titulo);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+/* preço unitário: texto comum, discreto */
+.detalhes-item p {
+    margin: 0.15rem 0 0;
+    font-family: var(--fonte-texto);
+    font-size: 1.2rem;
+    color: var(--marrom-claro);
 }
 
 
 /* CONTROLE DE QUANTIDADE */
 
 .controles-item {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.8rem;
+    margin-top: 0.4rem;
+    border: 3px solid var(--preto);
+    background: var(--bege);
 }
 
-.controles-item button,
-.remover-item {
-    border: 3px solid var(--preto);
-
-    background: var(--bege);
+.controles-item button {
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    font-family: var(--fonte-texto);
+    font-size: 1.3rem;
+    line-height: 1;
     color: var(--marrom-escuro);
-
-    padding: 0.25rem 0.6rem;
-
-    font: inherit;
-
+    background: transparent;
+    border: none;
     cursor: pointer;
 }
 
-
-/* NÚMERO DA QUANTIDADE */
+.controles-item button:hover,
+.controles-item button:focus-visible {
+    color: var(--bege);
+    background: var(--vinho);
+}
 
 .quantidade-item {
-    min-width: 1.5rem;
+    min-width: 2rem;
+    font-size: 1.25rem;
     text-align: center;
+    border-left: 3px solid var(--preto);
+    border-right: 3px solid var(--preto);
 }
 
 
 /* PREÇO TOTAL DO PRODUTO */
 
 .preco-item {
+    grid-area: preco;
     font-family: var(--fonte-titulo);
+    font-size: 0.85rem;
     color: var(--vinho);
     white-space: nowrap;
 }
 
 
+/* REMOVER */
+
+.remover-item {
+    grid-area: remover;
+    padding: 0.2rem 0.6rem;
+    font-family: var(--fonte-texto);
+    font-size: 1.15rem;
+    color: var(--vinho);
+    background: transparent;
+    border: 3px solid transparent;
+    cursor: pointer;
+}
+
+.remover-item:hover,
+.remover-item:focus-visible {
+    border-color: var(--vinho);
+}
+
+
 /* =========================================
-   RESUMO DA COMPRA
+   RESUMO DA COMPRA (fica visível enquanto a lista rola)
 ========================================= */
 
 .resumo-compra {
-    max-width: 480px;
-    margin: 2rem auto 0 auto;
-    padding: 1.5rem;
+    grid-area: resumo;
+    position: sticky;
+    top: 1rem;
+    padding: 1.1rem 1.2rem;
     background: var(--campo);
     border: 4px solid var(--preto);
-    box-shadow: 6px 6px 0 var(--marrom-escuro);
+    box-shadow: 5px 5px 0 var(--marrom-escuro);
 }
-
-
-/* TÍTULO */
 
 .resumo-compra h2 {
-    margin-top: 0;
+    margin: 0 0 0.6rem;
+    padding-bottom: 0.6rem;
     font-family: var(--fonte-titulo);
+    font-size: 0.85rem;
+    border-bottom: 2px dashed var(--marrom-claro);
 }
-
-
-/* LINHAS DO RESUMO */
 
 .linha-resumo {
-
     display: flex;
-
     justify-content: space-between;
-
     gap: 1rem;
-
-    padding: 0.6rem 0;
+    padding: 0.3rem 0;
+    font-size: 1.3rem;
 }
 
 
-/* =========================================
-   CUPOM DE DESCONTO
-========================================= */
+/* CUPOM DE DESCONTO */
 
 .form-cupom {
-    margin: 1rem 0;
+    margin: 0.6rem 0;
 }
 
 .form-cupom label {
     display: block;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.3rem;
+    font-size: 1.2rem;
 }
 
 .campo-cupom {
-
     display: flex;
-
-    gap: 0.5rem;
+    gap: 0.4rem;
 }
-
-
-/* CAMPO DE TEXTO */
 
 .campo-cupom input {
-
-    min-width: 0;
-
     flex: 1;
-
-    padding: 0.65rem;
-
-    border: 3px solid var(--preto);
-
-    background: var(--bege);
-
+    min-width: 0;
+    padding: 0.35rem 0.5rem;
     font: inherit;
+    font-size: 1.2rem;
+    background: var(--bege);
+    border: 3px solid var(--preto);
 }
-
-
-/* BOTÃO APLICAR */
 
 .campo-cupom .botao {
-    width: auto;
+    padding: 0.2rem 0.8rem;
+    font-size: 1.2rem;
+    box-shadow: 3px 3px 0 var(--preto);
 }
-
-
-/* MENSAGEM DO CUPOM */
 
 #mensagem-cupom {
     min-height: 1.2em;
-    margin: 0.4rem 0 0;
-    font-size: 0.9rem;
+    margin: 0.3rem 0 0;
+    font-size: 1.1rem;
 }
 
 
-/* =========================================
-   DESCONTO E TOTAL
-========================================= */
+/* DESCONTO E TOTAL */
 
 .desconto {
     color: var(--vinho);
 }
 
 .total-compra {
-
-    margin-top: 0.5rem;
-
+    margin-top: 0.4rem;
+    padding-top: 0.6rem;
     border-top: 3px solid var(--preto);
-
-    font-size: 1.15rem;
+    font-size: 1.5rem;
 }
 
 
-/* =========================================
-   FINALIZAR COMPRA
-========================================= */
+/* FINALIZAR COMPRA */
 
 .btn-finalizar {
-
     width: 100%;
-
     margin-top: 0.8rem;
 }
 
-
-/* AVISO DE DEMONSTRAÇÃO */
-
 .aviso-demonstracao {
-
-    margin-bottom: 0;
-
-    font-size: 0.8rem;
-
+    margin: 0.6rem 0 0;
+    font-size: 1rem;
     text-align: center;
+    opacity: 0.8;
 }
 
 
@@ -266,41 +286,45 @@
    RESPONSIVIDADE
 ========================================= */
 
-@media (max-width: 650px) {
+/* notebook pequeno / tablet: resumo vai para baixo da lista */
+@media (max-width: 900px) {
+    .pagina-carrinho {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "cabecalho"
+            "lista"
+            "resumo";
+    }
 
+    .resumo-compra {
+        position: static;
+        width: 100%;
+        max-width: 480px;
+        justify-self: end;
+    }
+}
+
+/* celular: item em duas linhas (imagem + nome em cima, total + remover embaixo) */
+@media (max-width: 560px) {
     .cabecalho-carrinho {
-
-        align-items: flex-start;
-
         flex-direction: column;
-
+        gap: 0.3rem;
     }
 
     .item-carrinho {
-
-        grid-template-columns: 76px minmax(0, 1fr);
-
-        gap: 0.7rem;
-
+        grid-template-columns: 56px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "imagem detalhes detalhes"
+            "imagem preco    remover";
+        gap: 0.4rem 0.8rem;
     }
 
     .item-carrinho img {
-
-        width: 72px;
-        height: 72px;
-
+        width: 56px;
+        height: 56px;
     }
 
-    .preco-item {
-        grid-column: 2;
+    .resumo-compra {
+        max-width: none;
     }
-
-    .remover-item {
-
-        grid-column: 2;
-
-        justify-self: start;
-
-    }
-
 }

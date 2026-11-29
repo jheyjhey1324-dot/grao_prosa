@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: API Grão & Prosa
-  version: "1.0"
+  version: "1.2"
   description: |
     Backend em PHP + MySQL da cafeteria Grão & Prosa.
 
@@ -9,7 +9,20 @@ info:
     A sessão fica guardada no navegador, então os endpoints de produtos e categorias passam a funcionar.
     Sem login eles respondem **401**.
 
-    Todos os envios usam formulário (`FormData` no JavaScript).
+    **Administrador:** `GET` funciona para qualquer usuário logado. `POST`, `PUT` e `DELETE` de produtos e categorias
+    só funcionam para quem tem `usuarios.admin = TRUE`; os outros recebem **403**.
+    Para tornar alguém administrador: `UPDATE usuarios SET admin = TRUE WHERE email = '...';` no phpMyAdmin.
+
+    **CRUD com um método HTTP para cada operação:**
+
+    | Método | Operação SQL | Exemplo |
+    |---|---|---|
+    | `GET` | SELECT | `GET /produtos.php` ou `GET /produtos.php?id=3` |
+    | `POST` | INSERT | `POST /produtos.php` |
+    | `PUT` | UPDATE | `PUT /produtos.php?id=3` |
+    | `DELETE` | DELETE | `DELETE /produtos.php?id=3` |
+
+    Em `POST` e `PUT` os dados vão no corpo, em JSON ou formulário. Em `PUT` e `DELETE` o `id` vai na URL.
 servers:
   - url: ../api
     description: Backend local (XAMPP)
@@ -36,7 +49,7 @@ paths:
               properties:
                 nome: { type: string, example: Maria }
                 email: { type: string, format: email, example: maria@email.com }
-                senha: { type: string, format: password, minLength: 6, example: "123456" }
+                senha: { type: string, format: password, example: "123456" }
       responses:
         "200": { $ref: "#/components/responses/Ok" }
         "400": { $ref: "#/components/responses/Erro" }
@@ -67,6 +80,7 @@ paths:
                   ok: { type: boolean, example: true }
                   mensagem: { type: string, example: "Bem-vindo(a), Maria!" }
                   nome: { type: string, example: Maria }
+                  admin: { type: boolean, example: false }
         "401": { description: Usuário ou senha inválidos, content: { application/json: { schema: { $ref: "#/components/schemas/Mensagem" } } } }
 
   /logout.php:
@@ -90,16 +104,23 @@ paths:
                 properties:
                   logado: { type: boolean, example: true }
                   nome: { type: string, example: Maria }
+                  email: { type: string, example: maria@email.com }
+                  admin: { type: boolean, example: false, description: "true = vê a engrenagem e pode cadastrar, editar e excluir" }
 
   /produtos.php:
     get:
       tags: [Produtos]
-      summary: "SELECT: lista todos os produtos, ou um só se passar o id"
+      summary: "SELECT: lista os produtos (todos, por categoria ou um só pelo id)"
       parameters:
         - name: id
           in: query
           required: false
           description: Se informado, devolve só esse produto (para preencher o formulário de edição)
+          schema: { type: integer }
+        - name: categoria_id
+          in: query
+          required: false
+          description: Se informado, devolve só os produtos dessa categoria (menu lateral do Cardápio)
           schema: { type: integer }
       responses:
         "200":
@@ -113,30 +134,44 @@ paths:
         "404": { $ref: "#/components/responses/Erro" }
     post:
       tags: [Produtos]
-      summary: "INSERT, UPDATE ou DELETE conforme o campo acao"
-      description: |
-        - `acao=inserir`: nome, preco e categoria_id são obrigatórios
-        - `acao=editar`: igual ao inserir, mais o `id`
-        - `acao=excluir`: só o `id`
+      summary: "INSERT: cadastra um produto"
       requestBody:
         required: true
         content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              required: [acao]
-              properties:
-                acao: { type: string, enum: [inserir, editar, excluir] }
-                id: { type: integer, description: "Obrigatório para editar e excluir" }
-                nome: { type: string, example: Pão de Mel }
-                descricao: { type: string, example: Recheado com doce de leite }
-                preco: { type: string, example: "8,50" }
-                categoria_id: { type: integer, example: 2 }
-                imagem: { type: string, example: img/paodemel.png }
+          application/json:
+            schema: { $ref: "#/components/schemas/ProdutoEntrada" }
+      responses:
+        "201": { $ref: "#/components/responses/Criado" }
+        "400": { $ref: "#/components/responses/Erro" }
+        "401": { $ref: "#/components/responses/SemLogin" }
+        "403": { $ref: "#/components/responses/SemPermissao" }
+        "409": { description: Categoria inexistente, content: { application/json: { schema: { $ref: "#/components/schemas/Mensagem" } } } }
+    put:
+      tags: [Produtos]
+      summary: "UPDATE: atualiza um produto"
+      parameters:
+        - { $ref: "#/components/parameters/IdObrigatorio" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProdutoEntrada" }
       responses:
         "200": { $ref: "#/components/responses/Ok" }
         "400": { $ref: "#/components/responses/Erro" }
         "401": { $ref: "#/components/responses/SemLogin" }
+        "403": { $ref: "#/components/responses/SemPermissao" }
+        "404": { $ref: "#/components/responses/Erro" }
+    delete:
+      tags: [Produtos]
+      summary: "DELETE: exclui um produto"
+      parameters:
+        - { $ref: "#/components/parameters/IdObrigatorio" }
+      responses:
+        "200": { $ref: "#/components/responses/Ok" }
+        "400": { $ref: "#/components/responses/Erro" }
+        "401": { $ref: "#/components/responses/SemLogin" }
+        "403": { $ref: "#/components/responses/SemPermissao" }
         "404": { $ref: "#/components/responses/Erro" }
 
   /categorias.php:
@@ -157,29 +192,60 @@ paths:
                 type: array
                 items: { $ref: "#/components/schemas/Categoria" }
         "401": { $ref: "#/components/responses/SemLogin" }
+        "404": { $ref: "#/components/responses/Erro" }
     post:
       tags: [Categorias]
-      summary: "INSERT, UPDATE ou DELETE conforme o campo acao"
-      description: Categoria que ainda tem produtos não pode ser excluída (responde 409).
+      summary: "INSERT: cadastra uma categoria"
       requestBody:
         required: true
         content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              required: [acao]
-              properties:
-                acao: { type: string, enum: [inserir, editar, excluir] }
-                id: { type: integer, description: "Obrigatório para editar e excluir" }
-                nome: { type: string, example: Chás }
-                descricao: { type: string, example: Chás e infusões da casa }
+          application/json:
+            schema: { $ref: "#/components/schemas/CategoriaEntrada" }
+      responses:
+        "201": { $ref: "#/components/responses/Criado" }
+        "400": { $ref: "#/components/responses/Erro" }
+        "401": { $ref: "#/components/responses/SemLogin" }
+        "403": { $ref: "#/components/responses/SemPermissao" }
+        "409": { description: Nome repetido, content: { application/json: { schema: { $ref: "#/components/schemas/Mensagem" } } } }
+    put:
+      tags: [Categorias]
+      summary: "UPDATE: atualiza uma categoria"
+      parameters:
+        - { $ref: "#/components/parameters/IdObrigatorio" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CategoriaEntrada" }
       responses:
         "200": { $ref: "#/components/responses/Ok" }
         "400": { $ref: "#/components/responses/Erro" }
         "401": { $ref: "#/components/responses/SemLogin" }
-        "409": { description: Nome repetido ou categoria com produtos, content: { application/json: { schema: { $ref: "#/components/schemas/Mensagem" } } } }
+        "403": { $ref: "#/components/responses/SemPermissao" }
+        "404": { $ref: "#/components/responses/Erro" }
+        "409": { description: Nome repetido, content: { application/json: { schema: { $ref: "#/components/schemas/Mensagem" } } } }
+    delete:
+      tags: [Categorias]
+      summary: "DELETE: exclui uma categoria"
+      description: Categoria que ainda tem produtos não pode ser excluída (responde 409, por causa da chave estrangeira).
+      parameters:
+        - { $ref: "#/components/parameters/IdObrigatorio" }
+      responses:
+        "200": { $ref: "#/components/responses/Ok" }
+        "400": { $ref: "#/components/responses/Erro" }
+        "401": { $ref: "#/components/responses/SemLogin" }
+        "403": { $ref: "#/components/responses/SemPermissao" }
+        "404": { $ref: "#/components/responses/Erro" }
+        "409": { description: Categoria ainda tem produtos, content: { application/json: { schema: { $ref: "#/components/schemas/Mensagem" } } } }
 
 components:
+  parameters:
+    IdObrigatorio:
+      name: id
+      in: query
+      required: true
+      description: id do registro
+      schema: { type: integer }
   schemas:
     Mensagem:
       type: object
@@ -196,6 +262,15 @@ components:
         imagem: { type: string, nullable: true }
         categoria_id: { type: integer, example: 1 }
         categoria: { type: string, example: Carros-chefes da Casa }
+    ProdutoEntrada:
+      type: object
+      required: [nome, preco, categoria_id]
+      properties:
+        nome: { type: string, example: Pão de Mel }
+        descricao: { type: string, example: Recheado com doce de leite }
+        preco: { type: string, example: "8.50", description: "Aceita ponto ou vírgula" }
+        categoria_id: { type: integer, example: 2 }
+        imagem: { type: string, example: assets/img/graocafe.png }
     Categoria:
       type: object
       properties:
@@ -203,6 +278,12 @@ components:
         nome: { type: string, example: Doces }
         descricao: { type: string }
         total_produtos: { type: integer, example: 3 }
+    CategoriaEntrada:
+      type: object
+      required: [nome]
+      properties:
+        nome: { type: string, example: Chás }
+        descricao: { type: string, example: Chás e infusões da casa }
   responses:
     Ok:
       description: Operação realizada
@@ -210,8 +291,18 @@ components:
         application/json:
           schema: { $ref: "#/components/schemas/Mensagem" }
           example: { ok: true, mensagem: Operação realizada com sucesso! }
+    Criado:
+      description: Registro criado
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              ok: { type: boolean, example: true }
+              mensagem: { type: string, example: Cadastrado com sucesso! }
+              id: { type: string, example: "21" }
     Erro:
-      description: Dados inválidos ou registro não encontrado
+      description: Dados inválidos, id ausente ou registro não encontrado
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Mensagem" }
@@ -221,3 +312,9 @@ components:
         application/json:
           schema: { $ref: "#/components/schemas/Mensagem" }
           example: { ok: false, mensagem: Faça login para continuar. }
+    SemPermissao:
+      description: Usuário logado, mas não é administrador
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Mensagem" }
+          example: { ok: false, mensagem: Acesso restrito a administradores. }

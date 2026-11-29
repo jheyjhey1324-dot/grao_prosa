@@ -1,0 +1,7 @@
+# Projeto em desenvolvimento: o navegador sempre confere com o servidor se o arquivo mudou
+# (se não mudou, usa o que já tem; se mudou, baixa o novo). Evita rodar JS/CSS antigo do cache.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|css|js)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

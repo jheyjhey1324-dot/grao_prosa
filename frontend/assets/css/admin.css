@@ -1,0 +1,94 @@
+.admin {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.2rem;
+}
+
+.admin-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-topo p {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+}
+
+.mensagem-admin {
+    margin: 0 0 1rem;
+    padding: 0.5rem 1rem;
+    border: 4px solid var(--preto);
+}
+
+.mensagem-admin:empty {
+    display: none;
+}
+
+.mensagem-admin.sucesso {
+    background: #d9ead3;
+}
+
+.mensagem-admin.falha {
+    background: var(--rose);
+    color: var(--vinho);
+}
+
+.form-produto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-produto h2,
+.campo-largo,
+.form-botoes {
+    grid-column: 1 / -1;
+}
+
+.form-produto h2 {
+    margin: 0;
+}
+
+.form-botoes {
+    display: flex;
+    gap: 1rem;
+}
+
+.tabela-caixa h2 {
+    margin-top: 0;
+}
+
+.tabela-admin {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-admin th,
+.tabela-admin td {
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+    border-bottom: 2px dashed var(--marrom-claro);
+}
+
+.tabela-admin th {
+    background: var(--verde-musgo);
+    color: var(--bege);
+}
+
+.acoes-tabela {
+    white-space: nowrap;
+}
+
+.acoes-tabela .botao {
+    font-size: 1.2rem;
+    padding: 0.2rem 0.6rem;
+}
+
+[hidden] {
+    display: none !important;
+}

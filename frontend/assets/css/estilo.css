@@ -524,3 +524,13 @@ h2 {
     }
 }
 
+
+/* Engrenagem do painel admin: escondida por padrão.
+   O api/sessao.js coloca a classe "usuario-admin" no <html> quando usuarios.admin = TRUE. */
+.link-admin {
+    display: none;
+}
+
+.usuario-admin .link-admin {
+    display: inline;
+}

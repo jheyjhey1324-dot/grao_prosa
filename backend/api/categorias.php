@@ -2,55 +2,86 @@
 require 'funcoes.php';
 exigir_login();
 
-// ---------- SELECT ----------
-// GET api/categorias.php       -> lista todas, com a quantidade de produtos de cada uma
-// GET api/categorias.php?id=2  -> uma categoria
-if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    if (isset($_GET['id'])) {
-        $sql = $pdo->prepare('SELECT * FROM categorias WHERE id = ?');
-        $sql->execute([$_GET['id']]);
-        $categoria = $sql->fetch();
-        if (!$categoria) {
-            responder(['ok' => false, 'mensagem' => 'Categoria não encontrada.'], 404);
-        }
-        responder($categoria);
-    }
+// GET    api/categorias.php        -> lista todas, com a quantidade de produtos (SELECT)
+// GET    api/categorias.php?id=2   -> uma categoria (SELECT)
+// POST   api/categorias.php        -> cadastra (INSERT)
+// PUT    api/categorias.php?id=2   -> atualiza (UPDATE)
+// DELETE api/categorias.php?id=2   -> exclui (DELETE)
 
-    $sql = $pdo->query(
-        'SELECT c.id, c.nome, c.descricao, COUNT(p.id) AS total_produtos
-           FROM categorias c
-           LEFT JOIN produtos p ON p.categoria_id = c.id
-          GROUP BY c.id, c.nome, c.descricao
-          ORDER BY c.nome'
-    );
-    responder($sql->fetchAll());
+$metodo = $_SERVER['REQUEST_METHOD'];
+$id     = $_GET['id'] ?? '';
+
+// valida os campos usados no INSERT e no UPDATE
+function validar_categoria($dados)
+{
+    $categoria = [
+        'nome'      => trim($dados['nome'] ?? ''),
+        'descricao' => trim($dados['descricao'] ?? ''),
+    ];
+    if ($categoria['nome'] === '') {
+        responder(['ok' => false, 'mensagem' => 'Informe o nome da categoria.'], 400);
+    }
+    return $categoria;
 }
 
-// ---------- INSERT / UPDATE / DELETE ----------
-// POST com o campo "acao" = inserir | editar | excluir
-$acao      = $_POST['acao'] ?? '';
-$id        = $_POST['id'] ?? '';
-$nome      = trim($_POST['nome'] ?? '');
-$descricao = trim($_POST['descricao'] ?? '');
-
-if (($acao === 'inserir' || $acao === 'editar') && $nome === '') {
-    responder(['ok' => false, 'mensagem' => 'Informe o nome da categoria.'], 400);
+// INSERT, UPDATE e DELETE só para administradores
+if ($metodo === 'POST' || $metodo === 'PUT' || $metodo === 'DELETE') {
+    exigir_admin();
 }
 
 try {
-    if ($acao === 'inserir') {
-        $sql = $pdo->prepare('INSERT INTO categorias (nome, descricao) VALUES (?, ?)');
-        $sql->execute([$nome, $descricao]);
-        responder(['ok' => true, 'mensagem' => 'Categoria cadastrada com sucesso!', 'id' => $pdo->lastInsertId()]);
+    // ---------- SELECT ----------
+    if ($metodo === 'GET') {
+        if ($id !== '') {
+            $sql = $pdo->prepare('SELECT * FROM categorias WHERE id = ?');
+            $sql->execute([$id]);
+            $categoria = $sql->fetch();
+            if (!$categoria) {
+                responder(['ok' => false, 'mensagem' => 'Categoria não encontrada.'], 404);
+            }
+            responder($categoria);
+        }
+
+        $sql = $pdo->query(
+            'SELECT c.id, c.nome, c.descricao, COUNT(p.id) AS total_produtos
+               FROM categorias c
+               LEFT JOIN produtos p ON p.categoria_id = c.id
+              GROUP BY c.id, c.nome, c.descricao
+              ORDER BY c.id'
+        );
+        responder($sql->fetchAll());
     }
 
-    if ($acao === 'editar') {
+    // ---------- INSERT ----------
+    if ($metodo === 'POST') {
+        $c = validar_categoria(ler_dados());
+        $sql = $pdo->prepare('INSERT INTO categorias (nome, descricao) VALUES (?, ?)');
+        $sql->execute([$c['nome'], $c['descricao']]);
+        responder(['ok' => true, 'mensagem' => 'Categoria cadastrada com sucesso!', 'id' => $pdo->lastInsertId()], 201);
+    }
+
+    // PUT e DELETE precisam do id na URL
+    if (($metodo === 'PUT' || $metodo === 'DELETE') && $id === '') {
+        responder(['ok' => false, 'mensagem' => 'Informe o id da categoria na URL (?id=).'], 400);
+    }
+
+    // ---------- UPDATE ----------
+    if ($metodo === 'PUT') {
+        $c = validar_categoria(ler_dados());
+
+        $existe = $pdo->prepare('SELECT id FROM categorias WHERE id = ?');
+        $existe->execute([$id]);
+        if (!$existe->fetch()) {
+            responder(['ok' => false, 'mensagem' => 'Categoria não encontrada.'], 404);
+        }
+
         $sql = $pdo->prepare('UPDATE categorias SET nome = ?, descricao = ? WHERE id = ?');
-        $sql->execute([$nome, $descricao, $id]);
+        $sql->execute([$c['nome'], $c['descricao'], $id]);
         responder(['ok' => true, 'mensagem' => 'Categoria atualizada com sucesso!']);
     }
 
-    if ($acao === 'excluir') {
+    // ---------- DELETE ----------
+    if ($metodo === 'DELETE') {
         $sql = $pdo->prepare('DELETE FROM categorias WHERE id = ?');
         $sql->execute([$id]);
         if ($sql->rowCount() === 0) {
@@ -66,4 +97,4 @@ try {
     responder(['ok' => false, 'mensagem' => 'Erro no banco de dados: ' . $e->getMessage()], 500);
 }
 
-responder(['ok' => false, 'mensagem' => 'Ação inválida.'], 400);
+responder(['ok' => false, 'mensagem' => 'Método não permitido.'], 405);

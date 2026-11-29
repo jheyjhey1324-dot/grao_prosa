@@ -333,7 +333,7 @@ function renderizarCarrinhoCompleto() {
 
                 Seu carrinho está vazio.
 
-                <a href="produtos.html">
+                <a href="cardapio.html">
                     Ver produtos
                 </a>.
 
@@ -538,7 +538,10 @@ function criarCard(produto) {
 }
 
 // Busca os produtos no banco e preenche a grade
-async function carregarProdutos() {
+// categoriaId vazio = todos; com valor = só os daquela categoria (menu lateral do Cardápio)
+let numeroDaBusca = 0;
+
+async function carregarProdutos(categoriaId = "") {
 
     const grade = document.getElementById("grade-produtos");
 
@@ -547,9 +550,18 @@ async function carregarProdutos() {
         return;
     }
 
+    // se a pessoa trocar de categoria antes da resposta chegar, só a última busca preenche a grade
+    const estaBusca = ++numeroDaBusca;
+
+    grade.innerHTML = "<p>Carregando produtos...</p>";
+
     try {
 
-        const resposta = await fetch(URL_API_PRODUTOS);
+        const endereco = categoriaId
+            ? URL_API_PRODUTOS + "?categoria_id=" + encodeURIComponent(categoriaId)
+            : URL_API_PRODUTOS;
+
+        const resposta = await fetch(endereco);
 
         // Sem login, a API responde 401
         if (resposta.status === 401) {
@@ -559,10 +571,14 @@ async function carregarProdutos() {
 
         const produtos = await resposta.json();
 
+        if (estaBusca !== numeroDaBusca) {
+            return;
+        }
+
         grade.innerHTML = "";
 
         if (!Array.isArray(produtos) || produtos.length === 0) {
-            grade.innerHTML = "<p>Nenhum produto cadastrado.</p>";
+            grade.innerHTML = "<p>Nenhum produto nesta categoria.</p>";
             return;
         }
 

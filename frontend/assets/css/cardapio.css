@@ -1,236 +1,124 @@
-/* Layout Principal do Cardápio */
-.conteudo-cardapio {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0 20px;
+/* =========================================
+   CARDÁPIO: menu de categorias à esquerda + produtos à direita
+   (os cards e a prévia do carrinho vêm do produtos.css)
+========================================= */
+.cardapio {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-areas: "menu conteudo";
+    align-items: start;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 2.5rem auto;
+    padding: 0 1.2rem;
 }
 
-.cabecalho-secao {
-    text-align: center;
-    margin-bottom: 25px;
-    background-color: #f4ece1;
-    border: 3px solid #1a110b;
-    box-shadow: 4px 4px 0px #2b1d14;
-    padding: 20px;
+/* ----- Menu lateral ----- */
+.cardapio-categorias {
+    grid-area: menu;
+    position: sticky;            /* acompanha a rolagem da página */
+    top: 1rem;
+    padding: 1rem;
 }
 
-.cabecalho-secao h1 {
-    margin: 0 0 5px 0;
-    color: #1a110b;
+.cardapio-categorias h2 {
+    margin: 0 0 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px dashed var(--marrom-claro);
 }
 
-.cabecalho-secao p {
-    margin: 0;
-    color: #4a3b32;
-}
-
-/* Caixa Principal em Vinho com margem próxima das laterais e separada do título */
-.caixa-cardapio {
-    background-color: #6b242c; /* Cor vinho exigida */
-    border: 4px solid #1a110b;
-    box-shadow: 6px 6px 0px #2b1d14;
-    padding: 30px 35px;
-    box-sizing: border-box;
-    width: 92%;                 /* Próxima às laterais sem colar na página */
-    max-width: 1100px;          /* Limite elegante em telas muito grandes */
-    margin: 25px auto 40px auto;/* Afasta da caixa do título e centraliza */
-}
-
-/* Páginas ocultas por padrão */
-.pagina-cardapio {
-    display: none;
-}
-
-.pagina-cardapio.ativa {
-    display: block;
-}
-
-/* Seções Internas */
-.secao-menu {
-    margin-bottom: 30px;
-}
-
-.secao-menu:last-child {
-    margin-bottom: 0;
-}
-
-/* Título da Seção (Ex: Doces, Salgados) à esquerda alinhado com a margem */
-.titulo-secao {
-    color: #e5a93b; /* Amarelo exigido */
-    font-size: 1.4rem;
-    border-bottom: 2px dashed #e5a93b;
-    padding-bottom: 5px;
-    margin-bottom: 15px;
-    text-align: left;
-}
-
-/* Itens do Menu (Recuados um pouco à direita para hierarquia visual) */
-.item-menu {
-    margin-left: 15px;
-    margin-bottom: 15px;
-}
-
-.nome-prato {
+.cardapio-categorias ul {
     display: flex;
-    justify-content: space-between; /* Alinha nome à esquerda e preço à direita */
-    align-items: baseline;
-    gap: 15px;
-    color: #e5a93b; /* Amarelo exigido */
-    font-size: 1.1rem;
-    margin: 0 0 3px 0;
-}
-
-.preco {
-    color: #f4ece1; /* Bege claro para destacar bem no fundo vinho */
-    font-weight: bold;
-    font-size: 1rem;
-    white-space: nowrap; /* Impede o "R$" de quebrar linha separado do número */
-}
-
-.desc-prato {
-    color: #d4c5b9; /* Cinza claro elegante */
-    font-style: italic; /* Em itálico com a mesma fonte do site */
+    flex-direction: column;
+    gap: 0.4rem;
     margin: 0;
-    font-size: 0.95rem;
+    padding: 0;
+    list-style: none;
 }
 
-/* Controles de Paginação */
-.paginacao-controles {
+.categoria-botao {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 30px;
-    border-top: 2px solid #1a110b;
-    padding-top: 20px;
-}
-
-.btn-pagina {
-    background-color: #f4ece1;
-    color: #1a110b;
-    border: 2px solid #1a110b;
-    padding: 8px 16px;
-    font-family: inherit;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 2px 2px 0px #2b1d14;
-    transition: background 0.2s;
-}
-
-.btn-pagina:hover:not(:disabled) {
-    background-color: #e5a93b;
-}
-
-.btn-pagina:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-#indicador-pagina {
-    color: #fffdf9;
-    font-weight: bold;
-}
-
-
-.rodape {
-    margin-top: 3rem;
-    padding: 2rem 1.5rem 1.2rem;
-    background: var(--preto);
-    color: var(--bege);
-    border-top: 6px solid var(--vinho);
-}
-
-.rodape-grade {
-    display: flex;
-    justify-content: space-between; /* Joga um bloco na extrema esquerda e o outro na extrema direita */
-    align-items: flex-start;
-    max-width: 1100px;
-    margin: 0 auto 1.5rem;
-    padding: 0 1rem; /* Garante um respiro nas bordas extremas da página */
-}
-
-/* Esquerda: Links empilhados */
-.rodape-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
     gap: 0.5rem;
-}
-
-.rodape-links a {
-    color: var(--marrom-claro);
+    width: 100%;
+    padding: 0.4rem 0.7rem;
     font-family: var(--fonte-texto);
-    font-size: 1.25rem;
-    text-decoration: none;
-    transition: color 0.2s, transform 0.1s;
+    font-size: 1.35rem;
+    text-align: left;
+    color: var(--marrom-escuro);
+    background: transparent;
+    border: 4px solid transparent;
+    cursor: pointer;
 }
 
-.rodape-links a:hover,
-.rodape-links a:focus-visible {
-    color: var(--bege);
-    transform: translateX(4px);
-}
-
-/* Direita: Logo e texto alinhados à direita da página */
-.rodape-direita {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end; /* Joga a logo e o texto colados na margem direita */
-    text-align: right;
-    gap: 0.8rem;
-}
-
-.rodape-direita .logo {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    text-decoration: none;
-    color: var(--bege);
-}
-
-.rodape-direita img {
-    image-rendering: pixelated;
-}
-
-.rodape-direita p {
-    margin: 0;
-    font-size: 1.2rem;
-    line-height: 1.3;
-    max-width: 260px;
-    color: var(--bege);
-}
-
-/* Base: Linha tracejada (trilhadinho) e direitos centralizados */
-.rodape-copyright {
-    border-top: 2px dashed var(--marrom-escuro);
-    padding-top: 1rem;
+/* quantidade de produtos da categoria */
+.categoria-botao small {
+    min-width: 1.8rem;
+    padding: 0 0.3rem;
+    font-size: 1.1rem;
     text-align: center;
-}
-
-.rodape-copyright p {
-    margin: 0;
-    font-size: 1.2rem;
     color: var(--bege);
+    background: var(--marrom-claro);
 }
 
-/* Responsividade para celulares */
-@media (max-width: 760px) {
-    .rodape-grade {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 2rem;
+.categoria-botao:hover,
+.categoria-botao:focus-visible {
+    border-color: var(--marrom-claro);
+}
+
+.categoria-botao.ativa {
+    color: var(--bege);
+    background: var(--vinho);
+    border-color: var(--preto);
+}
+
+.categoria-botao.ativa small {
+    background: var(--preto);
+}
+
+/* ----- Conteúdo ----- */
+.cardapio-conteudo {
+    grid-area: conteudo;
+    min-width: 0;
+}
+
+.cardapio-cabecalho {
+    margin-bottom: 1.5rem;
+}
+
+.cardapio-cabecalho h2 {
+    margin: 0 0 0.3rem;
+}
+
+.cardapio-cabecalho p {
+    margin: 0;
+}
+
+/* com o menu ao lado sobra menos largura: no máximo 3 cards por linha */
+.cardapio .grade-produtos {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+/* telas menores: o menu vira uma faixa de botões em cima dos produtos */
+@media (max-width: 900px) {
+    .cardapio {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "menu"
+            "conteudo";
     }
 
-    .rodape-links {
-        align-items: center;
+    .cardapio-categorias {
+        position: static;
     }
 
-    .rodape-direita {
-        align-items: center;
-        text-align: center;
+    .cardapio-categorias ul {
+        flex-direction: row;
+        flex-wrap: wrap;
     }
 
-    .rodape-direita p {
-        margin: 0 auto;
+    .categoria-botao {
+        width: auto;
     }
 }
