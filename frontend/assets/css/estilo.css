@@ -64,10 +64,7 @@ h2 {
     display: flex;
     align-items: center;
     gap: 1rem;
-   /* margin-left: 1rem; */
-    transform: translateX(270px);
     margin-top: -1rem !important;
-
 }
 
 .acoes a {
@@ -127,9 +124,9 @@ h2 {
     border: 4px solid transparent;
 }
 
+/* menu centralizado entre o logo e os ícones, sem deslocamento fixo em pixels */
 .menu {
-    transform: translateX(150px);
-
+    margin: 0 auto;
 }
 
 .menu a:hover,
@@ -237,10 +234,11 @@ h2 {
     border: 4px solid var(--preto);
     padding: 0.4rem 0.7rem;
     cursor: pointer;
-    
+
 }
 
-@media (max-width: 760px) {
+/* abaixo de 1180px o menu por extenso não cabe: vira o botão ☰ */
+@media (max-width: 1180px) {
     .menu,
     .acoes {
         transform: none;

@@ -66,6 +66,9 @@
 .carrossel-simples {
     overflow: hidden;
     padding: 15px 0;
+    /* esmaece as bordas: o card some suavemente em vez de ser cortado seco */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
 .trilho-infinito {
@@ -95,7 +98,8 @@
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    width: 310px;
+    /* no celular o card ocupa no máximo 78% da tela, para o próximo aparecer ao lado */
+    width: min(310px, 78vw);
     min-height: 260px;
     padding: 20px;
     text-align: left;
@@ -302,6 +306,43 @@
 
 /* Responsividade para celulares */
 @media (max-width: 760px) {
+    .secao-avaliacoes-auto {
+        margin: 30px auto;
+    }
+
+    .cabecalho-avaliacoes h2 {
+        font-size: 1.1rem;
+    }
+
+    /* no celular: sem rolagem automática, a pessoa desliza com o dedo e o card para centralizado */
+    .carrossel-simples {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .carrossel-simples::-webkit-scrollbar {
+        display: none;
+    }
+
+    .trilho-infinito {
+        gap: 14px;
+        padding: 0 calc((100% - min(310px, 78vw)) / 2);
+        animation: none;
+    }
+
+    .card-avaliacao-medio {
+        min-height: 220px;
+        padding: 16px;
+        scroll-snap-align: center;
+    }
+
+    .texto-comentario {
+        font-size: 1rem;
+    }
+
     .rodape-grade {
         flex-direction: column;
         align-items: center;
