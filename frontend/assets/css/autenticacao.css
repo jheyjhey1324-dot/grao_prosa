@@ -1,0 +1,60 @@
+/* ===== Página: ocupa toda a altura da janela ===== */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Área abaixo do cabeçalho: pega todo o espaço que sobrar ===== */
+.autenticacao {
+    flex: 1;
+    display: flex;
+    padding: 0;
+}
+
+/* ===== Cartão: ocupa a área inteira, metade imagem e metade formulário ===== */
+.autenticacao-cartao {
+    flex: 1;
+    margin: 0;
+    min-height: 460px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* ===== Metade da imagem ===== */
+.autenticacao-imagem {
+    background-image: url("../img/local/balcao.png");
+    background-size: cover;
+    background-position: center;
+}
+
+/* ===== Metade do formulário ===== */
+.autenticacao-formulario {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px;
+}
+
+/* Limita a largura do título e do formulário e centraliza */
+.autenticacao-formulario > * {
+    width: 100%;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== Links lado a lado ===== */
+.links-form {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 1rem;
+}
+
+/* ===== Nesta página o rodapé encosta no cartão, sem faixa branca ===== */
+.rodape {
+    margin-top: 0;
+}
+
+

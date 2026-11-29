@@ -13,12 +13,14 @@ formulario.addEventListener("submit", async function (evento) {
   });
 
   const resultado = await resposta.json();
+  mensagemCadastro.textContent = resultado.mensagem;
 
   if (resultado.ok) {
-    mensagemCadastro.textContent = resultado.mensagem;
+    mensagemCadastro.style.color = "green";
+    setTimeout(function () {
+      window.location.href = "entrar.html";
+    }, 4000);
   } else {
-    mensagemCadastro.textContent = resultado.mensagem;
+    mensagemCadastro.style.color = "";
   }
-
-
 });
